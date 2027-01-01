@@ -8,7 +8,7 @@
 <div class="container-fluid">
     <div class="row">
         <nav class="col-md-3 col-lg-2 bg-lensa menu-admin p-3">
-            <div class="text-white fw-bold fs-5 mb-1">Lensa 30</div>
+            <a class="logo logo-kecil" href="{{ route('beranda') }}">@include('partials.logo')</a>
             <a class="d-flex align-items-center gap-2 text-white text-decoration-none my-3" href="{{ route('admin.profil') }}">
                 @include('partials.avatar', ['user' => auth()->user()])
                 <span>{{ auth()->user()->name }}<span class="d-block small">{{ ucfirst(auth()->user()->role) }}</span></span>

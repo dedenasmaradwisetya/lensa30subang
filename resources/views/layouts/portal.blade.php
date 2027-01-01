@@ -7,7 +7,7 @@
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark bg-lensa sticky-top">
     <div class="container-fluid lebar">
-        <a class="navbar-brand fw-bold" href="{{ route('beranda') }}">Lensa 30 Subang</a>
+        <a class="navbar-brand logo" href="{{ route('beranda') }}">@include('partials.logo')</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Buka menu">
             <span class="navbar-toggler-icon"></span>
         </button>

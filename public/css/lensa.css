@@ -71,3 +71,28 @@ html.portal { scroll-padding-top: 7rem; }
 [data-bs-theme=dark].portal main .card, [data-bs-theme=dark] .berita-utama, [data-bs-theme=dark].portal main .foto-galeri { box-shadow: 6px 8px 20px rgba(0, 0, 0, .75); }
 [data-bs-theme=dark].portal main .card .foto-galeri { box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .portal main .card { transition: none; } .portal main .card:hover { transform: none; } }
+
+/* Logo bergerak dan mengkilau */
+.logo { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; font-weight: 800; }
+.portal .navbar-brand.logo { font-size: 1.7rem; padding: 0; }
+.logo-gambar { width: 3.6rem; height: 3.6rem; flex: none; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .45)); }
+.logo-kecil { font-size: 1.1rem; gap: .5rem; }
+.logo-kecil .logo-gambar { width: 2.6rem; height: 2.6rem; }
+.portal .navbar { padding-top: .7rem; padding-bottom: .7rem; }
+.logo-tulisan, .logo-angka { background: linear-gradient(110deg, #fff 42%, #fbbf24 50%, #fff 58%) 100% 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: logo-kilau-teks 7s ease-in-out 1.6s infinite; }
+.logo-angka { background-image: linear-gradient(110deg, #fbbf24 42%, #fffbeb 50%, #fbbf24 58%); font-size: 1.3em; line-height: 1; }
+.logo-daun { transform: translateY(-30px); animation: logo-buka 1.6s cubic-bezier(.3, 1.3, .5, 1) both; }
+.logo-diafragma { transform-origin: 60px 60px; animation: logo-putar 1.6s ease-out both; }
+.logo-matahari { animation: logo-terbit 1.4s ease-out .7s both; }
+.logo-kilau { animation: logo-kilau-kaca 7s ease-in-out 1.6s infinite; }
+/* Arahkan mouse ke logo untuk memutar ulang */
+.logo:hover .logo-daun { animation-name: logo-buka-ulang; }
+.logo:hover .logo-diafragma { animation-name: logo-putar-ulang; }
+@keyframes logo-buka { from { transform: translateY(0); } to { transform: translateY(-30px); } }
+@keyframes logo-buka-ulang { from { transform: translateY(0); } to { transform: translateY(-30px); } }
+@keyframes logo-putar { from { transform: rotate(-150deg); } to { transform: rotate(0); } }
+@keyframes logo-putar-ulang { from { transform: rotate(-150deg); } to { transform: rotate(0); } }
+@keyframes logo-terbit { from { transform: translateY(34px); } to { transform: translateY(0); } }
+@keyframes logo-kilau-kaca { 0% { transform: translateX(0); } 22%, 100% { transform: translateX(200px); } }
+@keyframes logo-kilau-teks { 0% { background-position: 100% 0; } 25%, 100% { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .logo *, .logo:hover * { animation: none !important; } }
