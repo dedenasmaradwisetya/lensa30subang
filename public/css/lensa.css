@@ -126,3 +126,19 @@ html.portal { scroll-padding-top: 7rem; }
     .portal .navbar-brand.logo { font-size: 1.25rem; gap: .5rem; margin-right: 0; }
     .portal .navbar-brand .logo-gambar { width: 2.8rem; height: 2.8rem; }
 }
+
+/* Menu atas: tombol menonjol (drop shadow) dan berubah warna saat disentuh mouse (efek hover) */
+.portal .navbar-nav { gap: .6rem; }
+.portal .navbar .nav-link { padding: .45rem 1rem; border-radius: .5rem; background: #1b7a43; color: #fff; font-weight: 600; box-shadow: 3px 4px 9px rgba(0, 0, 0, .45); transition: background-color .2s, color .2s, transform .2s, box-shadow .2s; }
+.portal .navbar .nav-link.active { background: #fff; color: var(--hijau); text-decoration: none; }
+.portal .navbar .nav-link:hover, .portal .navbar .nav-link:focus-visible { background: #fbbf24; color: #111827; transform: translateY(-3px); box-shadow: 5px 8px 15px rgba(0, 0, 0, .5); }
+.portal .navbar .nav-link:active { transform: translateY(0); box-shadow: 1px 2px 4px rgba(0, 0, 0, .5); }
+.portal .navbar .btn { box-shadow: 3px 4px 9px rgba(0, 0, 0, .45); transition: background-color .2s, color .2s, transform .2s, box-shadow .2s; }
+.portal .navbar .btn:hover { transform: translateY(-3px); box-shadow: 5px 8px 15px rgba(0, 0, 0, .5); }
+@media (max-width: 1199px) { .portal .navbar-nav { margin: 1rem 0; } }
+@media (min-width: 1200px) and (max-width: 1450px) {
+    .portal .navbar-brand.logo { font-size: 1.3rem; }
+    .portal .navbar-nav { gap: .4rem; }
+    .portal .navbar .nav-link, .portal .navbar .btn { font-size: .85rem; padding-left: .7rem; padding-right: .7rem; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .portal .navbar .nav-link, .portal .navbar .btn { transition: none; transform: none !important; } }

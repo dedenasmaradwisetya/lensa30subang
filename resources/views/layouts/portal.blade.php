@@ -6,14 +6,14 @@
     @stack('kepala')
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-lensa sticky-top">
+<nav class="navbar navbar-expand-xl navbar-dark bg-lensa sticky-top">
     <div class="container-fluid lebar">
         <a class="navbar-brand logo" href="{{ route('beranda') }}">@include('partials.logo')</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Buka menu">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="menu">
-            <ul class="navbar-nav ms-auto me-lg-4">
+            <ul class="navbar-nav ms-auto me-xl-4">
                 <li class="nav-item"><a @class(['nav-link', 'active' => request()->routeIs('beranda')]) href="{{ route('beranda') }}">Beranda</a></li>
                 <li class="nav-item"><a @class(['nav-link', 'active' => request()->routeIs('peta')]) href="{{ route('peta') }}">Peta</a></li>
                 <li class="nav-item"><a @class(['nav-link', 'active' => request()->routeIs('galeri')]) href="{{ route('galeri') }}">Galeri</a></li>
