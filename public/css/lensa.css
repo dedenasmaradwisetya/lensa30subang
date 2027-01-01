@@ -1,0 +1,16 @@
+:root { --hijau: #14532d; --hijau-terang: #166534; }
+.bg-lensa { background: var(--hijau); }
+.btn-lensa { background: var(--hijau-terang); border-color: var(--hijau-terang); color: #fff; }
+.btn-lensa:hover, .btn-lensa:focus { background: var(--hijau); color: #fff; }
+.label-berita { color: var(--hijau-terang); font-size: .8rem; font-weight: 700; text-transform: uppercase; }
+.foto-kartu { width: 100%; height: 190px; object-fit: cover; }
+.foto-kartu.kosong { display: flex; align-items: center; justify-content: center; background: #dcefe0; color: var(--hijau); }
+.foto-galeri { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .375rem; }
+.artikel { max-width: 760px; }
+.isi-berita { white-space: pre-line; line-height: 1.8; }
+.kotak-auth { max-width: 420px; }
+.form-admin { max-width: 760px; }
+.pratinjau { max-width: 240px; border-radius: .375rem; display: block; }
+.menu-admin .nav-link { color: #dcefe0; text-align: left; }
+.menu-admin .nav-link.active { background: #fbbf24; color: #111827; font-weight: 700; }
+@media (min-width: 768px) { .menu-admin { min-height: 100vh; } }
