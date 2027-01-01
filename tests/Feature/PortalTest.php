@@ -134,4 +134,18 @@ class PortalTest extends TestCase
         $this->assertSame('admin', $penulis->fresh()->role);
         $this->actingAs($this->admin())->delete('/admin/pengguna/'.$this->admin()->id)->assertForbidden();
     }
+
+    public function test_ganti_kata_sandi(): void
+    {
+        $this->get('/admin/kata-sandi')->assertRedirect('/masuk');
+        $user = User::create(['name' => 'Uji', 'email' => 'uji@contoh.test', 'password' => 'sandi-lama-1']);
+        $baru = ['password' => 'sandi-baru-1', 'password_confirmation' => 'sandi-baru-1'];
+
+        $this->actingAs($user)->get('/admin/kata-sandi')->assertOk();
+        $this->put('/admin/kata-sandi', ['password_lama' => 'salah'] + $baru)->assertSessionHasErrors('password_lama');
+        $this->put('/admin/kata-sandi', ['password_lama' => 'sandi-lama-1'] + $baru)->assertSessionHas('sukses');
+
+        $this->assertFalse(auth()->validate(['email' => $user->email, 'password' => 'sandi-lama-1']));
+        $this->assertTrue(auth()->validate(['email' => $user->email, 'password' => 'sandi-baru-1']));
+    }
 }

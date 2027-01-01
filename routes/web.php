@@ -28,6 +28,9 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     // Admin dan penulis
     Route::resource('berita', BeritaController::class)->except('show')->parameters(['berita' => 'berita']);
 
+    Route::view('/kata-sandi', 'admin.kata-sandi')->name('kata-sandi');
+    Route::put('/kata-sandi', [AuthController::class, 'gantiKataSandi'])->middleware('throttle:6,1')->name('kata-sandi.update');
+
     // Khusus admin
     Route::middleware('role:admin')->group(function () {
         Route::resource('galeri', GaleriController::class)->except('show')->parameters(['galeri' => 'galeri']);

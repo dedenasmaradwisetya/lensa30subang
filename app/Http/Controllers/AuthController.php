@@ -34,6 +34,20 @@ class AuthController extends Controller
         return redirect()->route('admin.berita.index')->with('sukses', 'Pendaftaran berhasil. Anda masuk sebagai penulis.');
     }
 
+    public function gantiKataSandi(Request $request)
+    {
+        $data = $request->validate([
+            'password_lama' => 'required|current_password',
+            'password' => 'required|string|min:8|confirmed|different:password_lama',
+        ]);
+
+        // Kata sandi otomatis di-hash oleh model User
+        $request->user()->update(['password' => $data['password']]);
+        $request->session()->regenerate();
+
+        return back()->with('sukses', 'Kata sandi berhasil diganti.');
+    }
+
     public function keluar(Request $request)
     {
         Auth::logout();

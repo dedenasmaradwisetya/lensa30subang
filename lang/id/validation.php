@@ -13,7 +13,10 @@ return [
     'date' => ':attribute bukan tanggal yang benar.',
     'in' => ':attribute tidak valid.',
     'uploaded' => ':attribute gagal diunggah. Ukurannya mungkin terlalu besar.',
+    'current_password' => 'Password lama salah.',
+    'different' => ':attribute baru harus berbeda dari password lama.',
     'attributes' => [
+        'password_lama' => 'Password lama',
         'name' => 'Nama', 'email' => 'Email', 'password' => 'Password', 'judul' => 'Judul', 'isi' => 'Isi berita',
         'foto' => 'Foto', 'nama' => 'Nama', 'kategori_id' => 'Kategori', 'kecamatan_id' => 'Kecamatan', 'tanggal' => 'Tanggal',
     ],

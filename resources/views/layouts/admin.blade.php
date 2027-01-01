@@ -21,6 +21,7 @@
                     <a @class(['nav-link', 'active' => request()->routeIs('admin.galeri.*')]) href="{{ route('admin.galeri.index') }}">Galeri</a>
                     <a @class(['nav-link', 'active' => request()->routeIs('admin.pengguna.*')]) href="{{ route('admin.pengguna.index') }}">Pengguna</a>
                 @endif
+                <a @class(['nav-link', 'active' => request()->routeIs('admin.kata-sandi')]) href="{{ route('admin.kata-sandi') }}">Ganti Kata Sandi</a>
                 <a class="nav-link" href="{{ route('beranda') }}">Lihat Website</a>
                 <form method="post" action="{{ route('keluar') }}">
                     @csrf
