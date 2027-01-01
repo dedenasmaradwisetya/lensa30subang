@@ -147,6 +147,17 @@ class PortalTest extends TestCase
         $this->get('/?kategori=olahraga-desa')->assertSee('Panen Raya');
     }
 
+    public function test_peta_memuat_30_kecamatan(): void
+    {
+        $peta = $this->get('/peta')->assertOk()->viewData('kecamatan');
+
+        $this->assertCount(30, $peta);
+        $this->assertSame(range(1, 30), $peta->pluck('nomor')->all());
+        $bagian = $peta->pluck('bagian', 'nama');
+        $this->assertSame(['Utara', 'Tengah', 'Selatan'], [$bagian['Pamanukan'], $bagian['Subang'], $bagian['Ciater']]);
+        $this->assertStringContainsString('utara Kecamatan Subang', $peta->firstWhere('nama', 'Pamanukan')['arah']);
+    }
+
     public function test_admin_mengubah_peran_dan_tidak_bisa_hapus_diri(): void
     {
         $penulis = $this->penulis();

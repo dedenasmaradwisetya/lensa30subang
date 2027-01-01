@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PortalController::class, 'beranda'])->name('beranda');
 Route::get('/berita/{berita:slug}', [PortalController::class, 'detail'])->name('berita.detail');
 Route::get('/galeri', [PortalController::class, 'galeri'])->name('galeri');
+Route::get('/peta', [PortalController::class, 'peta'])->name('peta');
 Route::view('/tentang', 'portal.tentang')->name('tentang');
 
 // ---------- Login dan daftar ----------

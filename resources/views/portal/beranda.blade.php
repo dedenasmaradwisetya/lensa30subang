@@ -11,6 +11,7 @@
                     <h1 class="judul-sampul">Cerita warga dari 30 kecamatan</h1>
                     <p class="teks-sampul">Lensa 30 Subang memuat kabar dari setiap kecamatan di Kabupaten Subang, lewat foto dan tulisan.</p>
                     <a class="btn btn-lensa btn-lg" href="#berita">Baca berita</a>
+                    <a class="btn btn-outline-success btn-lg" href="{{ route('peta') }}">Lihat peta</a>
                 </div>
                 <div class="col-lg-7">
                     <a class="berita-utama" href="{{ route('berita.detail', $utama) }}">

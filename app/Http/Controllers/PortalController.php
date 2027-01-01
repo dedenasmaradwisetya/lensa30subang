@@ -6,6 +6,7 @@ use App\Models\Berita;
 use App\Models\Galeri;
 use App\Models\Kategori;
 use App\Models\Kecamatan;
+use App\Support\PetaSubang;
 use Illuminate\Http\Request;
 
 class PortalController extends Controller
@@ -42,6 +43,11 @@ class PortalController extends Controller
                 ->where(fn ($q) => $q->where('kecamatan_id', $berita->kecamatan_id)->orWhere('kategori_id', $berita->kategori_id))
                 ->latest('tanggal')->take(3)->get(),
         ]);
+    }
+
+    public function peta()
+    {
+        return view('portal.peta', ['kecamatan' => PetaSubang::kecamatan()]);
     }
 
     public function galeri(Request $request)

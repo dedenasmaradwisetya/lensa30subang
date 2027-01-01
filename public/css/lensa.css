@@ -104,3 +104,25 @@ html.portal { scroll-padding-top: 7rem; }
 .foto-utama { height: clamp(280px, 27vw, 430px); }
 .foto-artikel { height: clamp(300px, 42vw, 600px); border-radius: .5rem; margin: 1.25rem 0 1.75rem; }
 [data-bs-theme=dark] .isi-berita { color: #f3f4f6; }
+
+/* Peta kecamatan */
+.peta { height: clamp(520px, 120vh, 950px); border-radius: .5rem; isolation: isolate; box-shadow: 6px 8px 18px rgba(0, 0, 0, .32); font-size: 1rem; }
+.peta .leaflet-popup-content { font-size: .9rem; line-height: 1.5; }
+.utara { --warna: #1d4ed8; } .tengah { --warna: #b45309; } .selatan { --warna: #15803d; }
+.tanda-peta span { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; background: var(--warna); color: #fff; font: 700 13px/1 system-ui, sans-serif; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 2px 5px rgba(0, 0, 0, .5); }
+.tanda-peta::after { content: ""; position: absolute; left: 10px; top: 28px; border: 5px solid transparent; border-top: 8px solid var(--warna); }
+.peta .nama-peta { margin: 0; padding: 0; background: none; border: 0; box-shadow: none; color: #111827; font: 700 12.5px/1.1 system-ui, sans-serif; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff; }
+.peta .nama-peta::before { display: none; }
+.peta.tanpa-nama .nama-peta { display: none; }
+.daftar-peta { columns: 2; column-gap: 1rem; }
+.daftar-peta h2 { break-after: avoid; }
+.warna-bagian { display: inline-block; width: 1rem; height: 1rem; margin-right: .5rem; border-radius: 50%; background: var(--warna); vertical-align: -.1rem; }
+.pilih-kecamatan { display: flex; align-items: center; gap: .6rem; width: 100%; padding: .35rem .4rem; border: 0; border-radius: .4rem; background: none; color: inherit; text-align: left; break-inside: avoid; }
+.pilih-kecamatan:hover { background: var(--bs-secondary-bg); }
+.pilih-kecamatan[aria-pressed="true"] { background: var(--bs-success-bg-subtle); font-weight: 700; }
+.nomor { flex: none; width: 1.7rem; height: 1.7rem; line-height: 1.7rem; text-align: center; border-radius: 50%; background: var(--warna); color: #fff; font-size: .8rem; font-weight: 700; }
+@media (max-width: 991px) { .peta { height: clamp(440px, 140vw, 900px); } }
+@media (max-width: 575px) {
+    .portal .navbar-brand.logo { font-size: 1.25rem; gap: .5rem; margin-right: 0; }
+    .portal .navbar-brand .logo-gambar { width: 2.8rem; height: 2.8rem; }
+}

@@ -3,6 +3,7 @@
 <head>
     <title>@yield('judul', 'Beranda') · Lensa 30 Subang</title>
     @include('partials.kepala')
+    @stack('kepala')
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark bg-lensa sticky-top">
@@ -14,6 +15,7 @@
         <div class="collapse navbar-collapse" id="menu">
             <ul class="navbar-nav ms-auto me-lg-4">
                 <li class="nav-item"><a @class(['nav-link', 'active' => request()->routeIs('beranda')]) href="{{ route('beranda') }}">Beranda</a></li>
+                <li class="nav-item"><a @class(['nav-link', 'active' => request()->routeIs('peta')]) href="{{ route('peta') }}">Peta</a></li>
                 <li class="nav-item"><a @class(['nav-link', 'active' => request()->routeIs('galeri')]) href="{{ route('galeri') }}">Galeri</a></li>
                 <li class="nav-item"><a @class(['nav-link', 'active' => request()->routeIs('tentang')]) href="{{ route('tentang') }}">Tentang</a></li>
             </ul>
@@ -37,6 +39,7 @@
     <div class="container-fluid lebar">
         <div class="d-flex flex-wrap gap-4 mb-3">
             <a class="link-light" href="{{ route('beranda') }}">Beranda</a>
+            <a class="link-light" href="{{ route('peta') }}">Peta</a>
             <a class="link-light" href="{{ route('galeri') }}">Galeri</a>
             <a class="link-light" href="{{ route('tentang') }}">Tentang</a>
             @guest<a class="link-light" href="{{ route('daftar') }}">Daftar sebagai penulis</a>@endguest
@@ -45,5 +48,6 @@
     </div>
 </footer>
 <script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+@stack('skrip')
 </body>
 </html>
