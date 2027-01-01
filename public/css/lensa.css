@@ -142,3 +142,24 @@ html.portal { scroll-padding-top: 7rem; }
     .portal .navbar .nav-link, .portal .navbar .btn { font-size: .85rem; padding-left: .7rem; padding-right: .7rem; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) { .portal .navbar .nav-link, .portal .navbar .btn { transition: none; transform: none !important; } }
+
+/* Tombol di semua halaman: menonjol dan naik sedikit saat disentuh mouse */
+main .btn-lensa, main .btn-outline-success { box-shadow: 3px 4px 9px rgba(0, 0, 0, .3); transition: background-color .2s, color .2s, transform .2s, box-shadow .2s; }
+main .btn-lensa:hover, main .btn-lensa:focus-visible { background: #fbbf24; border-color: #fbbf24; color: #111827; }
+main .btn-lensa:hover, main .btn-outline-success:hover { transform: translateY(-3px); box-shadow: 5px 8px 15px rgba(0, 0, 0, .38); }
+
+/* Halaman masuk, daftar, dan lupa kata sandi: kotak menonjol */
+.portal .kotak-auth { padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: .75rem; background: var(--bs-body-bg); border-top: 6px solid var(--hijau-terang); box-shadow: 6px 8px 22px rgba(0, 0, 0, .32); }
+[data-bs-theme=dark].portal .kotak-auth { background: #2b3138; box-shadow: 6px 8px 22px rgba(0, 0, 0, .75); }
+.portal .kotak-auth .form-control { padding: .65rem .85rem; transition: border-color .2s, box-shadow .2s; }
+.portal .kotak-auth .form-control:hover { border-color: #fbbf24; }
+.portal .kotak-auth .form-control:focus { border-color: var(--hijau-terang); box-shadow: 0 0 0 .2rem rgba(22, 101, 52, .25); }
+.lihat-sandi:hover, .lihat-sandi:focus-visible { background: #fbbf24; border-color: #fbbf24; color: #111827; }
+
+/* Menu kiri halaman kelola: sama seperti menu atas */
+.kelola .menu-admin .nav { gap: .5rem !important; }
+.kelola .menu-admin button.nav-link { width: 100%; }
+.kelola .menu-admin .nav-link { border-radius: .5rem; background: #1b7a43; color: #fff; font-weight: 600; box-shadow: 3px 4px 9px rgba(0, 0, 0, .4); transition: background-color .2s, color .2s, transform .2s, box-shadow .2s; }
+.kelola .menu-admin .nav-link.active { background: #fff; color: var(--hijau); }
+.kelola .menu-admin .nav-link:hover, .kelola .menu-admin .nav-link:focus-visible { background: #fbbf24; color: #111827; transform: translateX(4px); box-shadow: 5px 7px 14px rgba(0, 0, 0, .5); }
+@media (prefers-reduced-motion: reduce) { main .btn, .kelola .menu-admin .nav-link { transition: none !important; transform: none !important; } }
