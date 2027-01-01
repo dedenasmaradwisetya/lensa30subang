@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('judul', 'Beranda') · Lensa 30 Subang</title>
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/lensa.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/lensa.css') }}?v=3">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-lensa">
+<nav class="navbar navbar-expand-lg navbar-dark bg-lensa sticky-top">
     <div class="container-fluid lebar">
         <a class="navbar-brand fw-bold" href="{{ route('beranda') }}">Lensa 30 Subang</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Buka menu">

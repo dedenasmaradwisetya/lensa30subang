@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('judul') · Kelola Lensa 30</title>
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/lensa.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/lensa.css') }}?v=3">
 </head>
 <body class="bg-light">
 <div class="container-fluid">
