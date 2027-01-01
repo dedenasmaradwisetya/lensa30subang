@@ -34,7 +34,13 @@ class PortalController extends Controller
         $user = $request->user();
         abort_unless($berita->status === 'terbit' || $user?->isAdmin() || $user?->id === $berita->user_id, 404);
 
-        return view('portal.detail', ['berita' => $berita->load('kategori', 'kecamatan', 'penulis')]);
+        return view('portal.detail', [
+            'berita' => $berita->load('kategori', 'kecamatan', 'penulis'),
+            // Berita lain dari kecamatan atau kategori yang sama
+            'terkait' => Berita::terbit()->with('kategori', 'kecamatan')->whereKeyNot($berita->id)
+                ->where(fn ($q) => $q->where('kecamatan_id', $berita->kecamatan_id)->orWhere('kategori_id', $berita->kategori_id))
+                ->latest('tanggal')->take(3)->get(),
+        ]);
     }
 
     public function galeri(Request $request)

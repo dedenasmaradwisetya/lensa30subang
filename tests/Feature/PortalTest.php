@@ -8,8 +8,10 @@ use App\Models\Kategori;
 use App\Models\Kecamatan;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -59,10 +61,17 @@ class PortalTest extends TestCase
     public function test_daftar_selalu_menjadi_penulis(): void
     {
         $this->post('/daftar', [
-            'name' => 'Baru', 'email' => 'baru@contoh.test', 'password' => 'rahasia123',
+            'name' => 'Baru', 'email' => 'baru@contoh.test', 'no_hp' => '+62 812-3456-7890', 'password' => 'rahasia123',
             'password_confirmation' => 'rahasia123', 'role' => 'admin',
-        ])->assertRedirect('/admin/berita');
+        ])->assertRedirect('/admin');
         $this->assertSame('penulis', User::where('email', 'baru@contoh.test')->value('role'));
+        $this->assertSame('081234567890', User::where('email', 'baru@contoh.test')->value('no_hp'));
+
+        auth()->logout();
+        $this->post('/daftar', [
+            'name' => 'Kembar', 'email' => 'kembar@contoh.test', 'no_hp' => '0812 3456 7890',
+            'password' => 'rahasia123', 'password_confirmation' => 'rahasia123',
+        ])->assertSessionHasErrors('no_hp');
     }
 
     public function test_login_salah_dan_benar(): void
@@ -70,7 +79,7 @@ class PortalTest extends TestCase
         $this->penulis();
         $this->post('/masuk', ['email' => 'penulis@contoh.test', 'password' => 'salah'])->assertSessionHasErrors('email');
         $this->assertGuest();
-        $this->post('/masuk', ['email' => 'penulis@contoh.test', 'password' => 'rahasia123'])->assertRedirect('/admin/berita');
+        $this->post('/masuk', ['email' => 'penulis@contoh.test', 'password' => 'rahasia123'])->assertRedirect('/admin');
         $this->assertAuthenticated();
     }
 
@@ -147,5 +156,52 @@ class PortalTest extends TestCase
 
         $this->assertFalse(auth()->validate(['email' => $user->email, 'password' => 'sandi-lama-1']));
         $this->assertTrue(auth()->validate(['email' => $user->email, 'password' => 'sandi-baru-1']));
+    }
+
+    public function test_lupa_kata_sandi(): void
+    {
+        Notification::fake();
+        $user = $this->penulis();
+        $this->post('/lupa-sandi', ['email' => 'tidak-ada@contoh.test'])->assertSessionHas('sukses');
+        Notification::assertNothingSent();
+        $this->post('/lupa-sandi', ['email' => $user->email])->assertSessionHas('sukses');
+
+        $token = null;
+        Notification::assertSentTo($user, ResetPassword::class, function ($n) use (&$token) {
+            $token = $n->token;
+
+            return true;
+        });
+        $this->get("/reset-sandi/{$token}?email={$user->email}")->assertOk();
+        $baru = ['email' => $user->email, 'password' => 'sandi-baru-1', 'password_confirmation' => 'sandi-baru-1'];
+        $this->post('/reset-sandi', $baru + ['token' => 'palsu'])->assertSessionHasErrors('email');
+        $this->post('/reset-sandi', $baru + ['token' => $token])->assertRedirect('/masuk');
+        $this->assertTrue(auth()->validate(['email' => $user->email, 'password' => 'sandi-baru-1']));
+    }
+
+    public function test_profil_dan_hapus_akun(): void
+    {
+        Storage::fake('public');
+        $user = $this->penulis();
+        $this->actingAs($user)->put('/admin/profil', ['name' => 'Nama Baru', 'no_hp' => '', 'role' => 'admin', 'foto' => UploadedFile::fake()->image('a.jpg')])
+            ->assertSessionHas('sukses');
+        $user->refresh();
+        $this->assertSame(['Nama Baru', 'penulis'], [$user->name, $user->role]);
+        Storage::disk('public')->assertExists($user->foto);
+        $this->get('/admin')->assertOk()->assertSee('Nama Baru');
+
+        $this->delete('/admin/profil', ['password_hapus' => 'salah'])->assertSessionHasErrors('password_hapus');
+        $this->delete('/admin/profil', ['password_hapus' => 'rahasia123'])->assertRedirect('/masuk');
+        $this->assertModelMissing($user);
+        Storage::disk('public')->assertMissing($user->foto);
+    }
+
+    public function test_admin_terakhir_tidak_bisa_hapus_akun(): void
+    {
+        $admin = $this->admin();
+        $admin->update(['password' => 'sandi-admin-1']);
+        $this->actingAs($admin)->get('/admin')->assertOk()->assertSee('kecamatan belum punya berita');
+        $this->delete('/admin/profil', ['password_hapus' => 'sandi-admin-1'])->assertSessionHas('gagal');
+        $this->assertModelExists($admin);
     }
 }

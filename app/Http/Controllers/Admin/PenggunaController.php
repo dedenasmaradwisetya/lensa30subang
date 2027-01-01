@@ -15,7 +15,7 @@ class PenggunaController extends Controller
         return view('admin.pengguna', [
             'daftar' => User::withCount('berita')
                 ->when($q, fn ($query) => $query->where(fn ($w) => $w
-                    ->where('name', 'like', "%{$q}%")->orWhere('email', 'like', "%{$q}%")))
+                    ->where('name', 'like', "%{$q}%")->orWhere('email', 'like', "%{$q}%")->orWhere('no_hp', 'like', "%{$q}%")))
                 ->orderBy('name')->paginate(10)->withQueryString(),
             'q' => $q,
         ]);
@@ -33,8 +33,6 @@ class PenggunaController extends Controller
     public function destroy(Request $request, User $pengguna)
     {
         abort_if($pengguna->is($request->user()), 403, 'Anda tidak bisa menghapus akun sendiri.');
-        // Hapus satu per satu supaya file fotonya ikut terhapus
-        $pengguna->berita->each->delete();
         $pengguna->delete();
 
         return back()->with('sukses', 'Pengguna dihapus.');

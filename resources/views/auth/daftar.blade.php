@@ -1,22 +1,19 @@
 @extends('layouts.portal')
-@section('judul', 'Daftar')
+@section('judul', 'Daftar Penulis')
 
 @section('isi')
 <div class="mx-auto kotak-auth">
-    <h1 class="judul-bagian text-center">Daftar Penulis</h1>
-    @include('partials.pesan')
+    <h1 class="judul-bagian mb-2">Daftar Penulis</h1>
+    <p class="text-secondary mb-4">Kirim berita dari kecamatan Anda. Admin memeriksanya dulu sebelum terbit.</p>
     <form method="post" action="{{ route('daftar') }}">
         @csrf
-        <label class="form-label" for="name">Nama</label>
-        <input class="form-control mb-3" id="name" name="name" value="{{ old('name') }}" required>
-        <label class="form-label" for="email">Email</label>
-        <input class="form-control mb-3" id="email" type="email" name="email" value="{{ old('email') }}" required>
-        <label class="form-label" for="password">Password (minimal 8 karakter)</label>
-        <input class="form-control mb-3" id="password" type="password" name="password" required minlength="8">
-        <label class="form-label" for="password_confirmation">Ulangi password</label>
-        <input class="form-control mb-3" id="password_confirmation" type="password" name="password_confirmation" required>
-        <button class="btn btn-lensa w-100">Daftar</button>
+        @include('partials.kolom', ['id' => 'name', 'label' => 'Nama lengkap', 'isi' => 'name'])
+        @include('partials.kolom', ['id' => 'email', 'label' => 'Email', 'jenis' => 'email', 'isi' => 'email'])
+        @include('partials.kolom', ['id' => 'no_hp', 'label' => 'Nomor HP', 'jenis' => 'tel', 'contoh' => '08xxxxxxxxxx', 'isi' => 'tel'])
+        @include('partials.kolom-sandi', ['id' => 'password', 'label' => 'Password', 'isi' => 'new-password'])
+        @include('partials.kolom-sandi', ['id' => 'password_confirmation', 'label' => 'Ulangi password', 'isi' => 'new-password'])
+        <button class="btn btn-lensa btn-lg w-100 mt-2">Daftar</button>
     </form>
-    <p class="text-center mt-3">Sudah punya akun? <a href="{{ route('login') }}">Masuk</a></p>
+    <p class="text-center mt-4 mb-0">Sudah punya akun? <a href="{{ route('login') }}">Masuk</a></p>
 </div>
 @endsection

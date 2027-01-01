@@ -16,6 +16,18 @@
     @if ($berita->sumber)
         <p class="text-secondary mt-3">Sumber: {{ $berita->sumber }}</p>
     @endif
-    <a class="btn btn-outline-success mt-3" href="{{ route('beranda') }}">Kembali ke beranda</a>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+        <a class="btn btn-lensa" target="_blank" rel="noopener" href="https://wa.me/?text={{ rawurlencode($berita->judul.' '.route('berita.detail', $berita)) }}">Bagikan ke WhatsApp</a>
+        <a class="btn btn-outline-success" href="{{ route('beranda') }}">Kembali ke beranda</a>
+    </div>
 </article>
+
+@if ($terkait->isNotEmpty())
+    <h2 class="judul-bagian mt-5">Berita terkait</h2>
+    <div class="row g-4">
+        @foreach ($terkait as $item)
+            @include('partials.kartu')
+        @endforeach
+    </div>
+@endif
 @endsection

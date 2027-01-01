@@ -4,17 +4,18 @@
 @section('isi')
 <h1 class="h3 mb-3">Kelola Pengguna</h1>
 <form class="row g-2 mb-3" method="get">
-    <div class="col-md-5"><input class="form-control" name="q" value="{{ $q }}" placeholder="Cari nama atau email..." aria-label="Cari"></div>
+    <div class="col-md-5"><input class="form-control" name="q" value="{{ $q }}" placeholder="Cari nama, email, atau nomor HP..." aria-label="Cari"></div>
     <div class="col-md-auto d-grid"><button class="btn btn-outline-success">Cari</button></div>
 </form>
-<div class="table-responsive bg-white rounded border">
+<div class="table-responsive bg-body rounded border">
     <table class="table align-middle mb-0">
-        <thead><tr><th>Nama</th><th>Email</th><th>Berita</th><th>Peran</th><th>Hapus</th></tr></thead>
+        <thead><tr><th>Nama</th><th>Email</th><th>Nomor HP</th><th>Berita</th><th>Peran</th><th>Hapus</th></tr></thead>
         <tbody>
         @foreach ($daftar as $u)
             <tr>
                 <td>{{ $u->name }}</td>
                 <td>{{ $u->email }}</td>
+                <td>{{ $u->no_hp ?? '-' }}</td>
                 <td>{{ $u->berita_count }}</td>
                 @if ($u->is(auth()->user()))
                     <td>{{ ucfirst($u->role) }} (Anda)</td>

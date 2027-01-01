@@ -25,7 +25,7 @@
     </div>
     <div class="col-md-auto d-grid"><button class="btn btn-outline-success">Cari</button></div>
 </form>
-<div class="table-responsive bg-white rounded border">
+<div class="table-responsive bg-body rounded border">
     <table class="table align-middle mb-0">
         <thead><tr><th>Judul</th><th>Kecamatan</th><th>Kategori</th><th>Penulis</th><th>Status</th><th>Aksi</th></tr></thead>
         <tbody>

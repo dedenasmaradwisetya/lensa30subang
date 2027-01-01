@@ -26,6 +26,9 @@ php artisan serve
 - Kata sandi: dicetak di terminal saat `migrate --seed` (catat).
   Bisa juga diisi sendiri di `ADMIN_PASSWORD` pada file `.env` sebelum menjalankan `migrate --seed`.
 
+Lupa kata sandi: selama belum memakai pengirim email sungguhan (`MAIL_MAILER=log`), isi emailnya
+beserta tautannya tercatat di `storage/logs/laravel.log`.
+
 Akun yang mendaftar sendiri menjadi **penulis**: beritanya tersimpan sebagai draf sampai diterbitkan admin.
 
 ## Letak kode
@@ -36,5 +39,6 @@ Akun yang mendaftar sendiri menjadi **penulis**: beritanya tersimpan sebagai dra
 | Controller | `app/Http/Controllers` |
 | Model | `app/Models` |
 | Tampilan (View) | `resources/views` |
+| Skrip (ikon mata, mode gelap, pratinjau foto) | `public/js/lensa.js` |
 | Struktur database | `database/migrations` |
 | Pembatasan akses | `app/Http/Middleware/CekRole.php` |

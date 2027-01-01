@@ -15,7 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Pembatas hak akses: ->middleware('role:admin')
         $middleware->alias(['role' => CekRole::class]);
         $middleware->redirectGuestsTo('/masuk');
-        $middleware->redirectUsersTo('/admin/berita');
+        $middleware->redirectUsersTo('/admin');
     })
     ->withExceptions(function (Exceptions $exceptions): void {})
     ->create();

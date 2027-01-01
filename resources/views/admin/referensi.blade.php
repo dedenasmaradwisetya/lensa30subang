@@ -14,7 +14,7 @@
         <button class="btn btn-lensa">Tambah</button>
     </form>
 </div>
-<div class="table-responsive bg-white rounded border">
+<div class="table-responsive bg-body rounded border">
     <table class="table align-middle mb-0">
         <thead><tr><th>Nama</th><th>Jumlah berita</th><th>Hapus</th></tr></thead>
         <tbody>

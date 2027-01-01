@@ -17,21 +17,23 @@ class AuthController extends Controller
         }
         $request->session()->regenerate();
 
-        return redirect()->intended(route('admin.berita.index'));
+        return redirect()->intended(route('admin.dashboard'));
     }
 
     public function daftar(Request $request)
     {
+        $request->merge(['no_hp' => User::rapikanHp($request->input('no_hp'))]);
         $data = $request->validate([
             'name' => 'required|string|max:100',
             'email' => 'required|email|max:255|unique:users',
+            'no_hp' => ['required', 'regex:/^08\d{8,11}$/', 'unique:users'],
             'password' => 'required|string|min:8|confirmed',
         ]);
 
         Auth::login(User::create($data));
         $request->session()->regenerate();
 
-        return redirect()->route('admin.berita.index')->with('sukses', 'Pendaftaran berhasil. Anda masuk sebagai penulis.');
+        return redirect()->route('admin.dashboard')->with('sukses', 'Pendaftaran berhasil. Anda masuk sebagai penulis.');
     }
 
     public function gantiKataSandi(Request $request)
