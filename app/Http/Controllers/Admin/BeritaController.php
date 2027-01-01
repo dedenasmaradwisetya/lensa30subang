@@ -29,9 +29,10 @@ class BeritaController extends Controller
         ]);
     }
 
-    public function create()
+    public function create(Request $request)
     {
-        return $this->form(new Berita(['tanggal' => now(), 'status' => 'draf']));
+        // Pilihan awal status: admin langsung terbit, penulis selalu draf
+        return $this->form(new Berita(['tanggal' => now(), 'status' => $request->user()->isAdmin() ? 'terbit' : 'draf']));
     }
 
     public function store(Request $request)

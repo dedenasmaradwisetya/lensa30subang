@@ -10,7 +10,7 @@
     <h1 class="judul-bagian mt-2">{{ $berita->judul }}</h1>
     <p class="text-secondary">{{ $berita->tanggal->format('d-m-Y') }} · ditulis oleh {{ $berita->penulis->name }}</p>
     @if ($berita->foto)
-        <img class="img-fluid rounded mb-3" src="{{ asset('storage/'.$berita->foto) }}" alt="{{ $berita->judul }}">
+        @include('partials.bingkai', ['foto' => $berita->foto, 'teks' => $berita->judul, 'kelas' => 'foto-artikel'])
     @endif
     <div class="isi-berita">{{ $berita->isi }}</div>
     @if ($berita->sumber)

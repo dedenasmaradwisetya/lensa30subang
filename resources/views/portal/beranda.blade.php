@@ -15,7 +15,7 @@
                 <div class="col-lg-7">
                     <a class="berita-utama" href="{{ route('berita.detail', $utama) }}">
                         @if ($utama->foto)
-                            <img src="{{ asset('storage/'.$utama->foto) }}" alt="">
+                            @include('partials.bingkai', ['foto' => $utama->foto, 'teks' => '', 'kelas' => 'foto-utama'])
                         @endif
                         <span class="keterangan-utama">
                             <span class="d-block fw-bold">Kec. {{ $utama->kecamatan->nama }} · {{ $utama->kategori->nama }}</span>

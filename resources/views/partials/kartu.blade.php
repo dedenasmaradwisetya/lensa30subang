@@ -1,7 +1,7 @@
 <div class="col-md-6 col-lg-4">
     <div class="card h-100">
         @if ($item->foto)
-            <img src="{{ asset('storage/'.$item->foto) }}" class="card-img-top foto-kartu" alt="{{ $item->judul }}">
+            @include('partials.bingkai', ['foto' => $item->foto, 'teks' => $item->judul, 'kelas' => 'foto-kartu card-img-top'])
         @else
             <div class="foto-kartu kosong">Belum ada foto</div>
         @endif
