@@ -3,7 +3,7 @@
 
 @section('isi')
 <div class="mx-auto kotak-auth">
-    <h1 class="h3 text-center">Daftar Penulis</h1>
+    <h1 class="judul-bagian text-center">Daftar Penulis</h1>
     @include('partials.pesan')
     <form method="post" action="{{ route('daftar') }}">
         @csrf

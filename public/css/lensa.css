@@ -2,15 +2,41 @@
 .bg-lensa { background: var(--hijau); }
 .btn-lensa { background: var(--hijau-terang); border-color: var(--hijau-terang); color: #fff; }
 .btn-lensa:hover, .btn-lensa:focus { background: var(--hijau); color: #fff; }
-.label-berita { color: var(--hijau-terang); font-size: .8rem; font-weight: 700; text-transform: uppercase; }
-.foto-kartu { width: 100%; height: 190px; object-fit: cover; }
+.label-berita { color: var(--hijau-terang); font-size: 1rem; font-weight: 700; }
+.foto-kartu { width: 100%; height: 260px; object-fit: cover; }
 .foto-kartu.kosong { display: flex; align-items: center; justify-content: center; background: #dcefe0; color: var(--hijau); }
 .foto-galeri { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .375rem; }
-.artikel { max-width: 760px; }
+.artikel { max-width: 900px; }
 .isi-berita { white-space: pre-line; line-height: 1.8; }
-.kotak-auth { max-width: 420px; }
+.kotak-auth { max-width: 520px; }
 .form-admin { max-width: 760px; }
 .pratinjau { max-width: 240px; border-radius: .375rem; display: block; }
 .menu-admin .nav-link { color: #dcefe0; text-align: left; }
 .menu-admin .nav-link.active { background: #fbbf24; color: #111827; font-weight: 700; }
 @media (min-width: 768px) { .menu-admin { min-height: 100vh; } }
+
+/* Ukuran tulisan: semua ukuran Bootstrap (rem) ikut membesar */
+html.portal { font-size: 18px; }
+html.kelola { font-size: 17px; }
+@media (min-width: 1200px) { html.portal { font-size: 20px; } html.kelola { font-size: 18px; } }
+
+/* Halaman depan selebar layar */
+.lebar { padding-left: clamp(1rem, 3vw, 3.5rem); padding-right: clamp(1rem, 3vw, 3.5rem); }
+.portal body { color: #1f2937; }
+.portal .text-secondary { color: #4b5563 !important; }
+.portal .navbar { padding-top: 1.1rem; padding-bottom: 1.1rem; }
+.portal .navbar-brand { font-size: 1.6rem; }
+.portal .navbar .nav-link { color: #fff; padding-left: 1rem; padding-right: 1rem; }
+.portal .navbar .nav-link.active { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .5rem; }
+.judul-bagian { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 700; margin-bottom: 1.5rem; }
+.judul-kartu { font-size: 1.3rem; font-weight: 700; line-height: 1.35; }
+
+/* Bagian pembuka beranda */
+.sampul { background: #eef6f0; padding: 3.5rem 0; }
+.judul-sampul { font-size: clamp(2.1rem, 4vw, 3.2rem); font-weight: 800; line-height: 1.15; color: var(--hijau); text-wrap: balance; }
+.teks-sampul { font-size: 1.15rem; line-height: 1.7; margin: 1.25rem 0 1.75rem; }
+.berita-utama { position: relative; display: block; height: clamp(300px, 34vw, 520px); background: var(--hijau-terang); border-radius: .5rem; overflow: hidden; color: #fff; text-decoration: none; }
+.berita-utama img { width: 100%; height: 100%; object-fit: cover; }
+.keterangan-utama { position: absolute; left: 0; right: 0; bottom: 0; padding: 4rem 1.75rem 1.5rem; background: linear-gradient(transparent, rgba(0, 0, 0, .8)); }
+.judul-utama { font-size: clamp(1.35rem, 2.4vw, 2rem); font-weight: 700; line-height: 1.25; }
+.berita-utama:hover .judul-utama { text-decoration: underline; }
