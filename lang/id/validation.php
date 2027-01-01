@@ -16,7 +16,9 @@ return [
     'current_password' => ':attribute salah.',
     'regex' => ':attribute tidak benar. Contoh: 081234567890.',
     'different' => ':attribute baru harus berbeda dari password lama.',
+    'custom' => ['kategori_baru' => ['regex' => 'Nama kategori baru harus berisi huruf atau angka.']],
     'attributes' => [
+        'kategori_baru' => 'Nama kategori baru',
         'password_lama' => 'Password lama', 'password_hapus' => 'Password', 'no_hp' => 'Nomor HP',
         'name' => 'Nama', 'email' => 'Email', 'password' => 'Password', 'judul' => 'Judul', 'isi' => 'Isi berita',
         'foto' => 'Foto', 'nama' => 'Nama', 'kategori_id' => 'Kategori', 'kecamatan_id' => 'Kecamatan', 'tanggal' => 'Tanggal',

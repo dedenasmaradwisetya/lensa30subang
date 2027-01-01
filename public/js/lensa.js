@@ -61,3 +61,20 @@ document.querySelectorAll('.tombol-tema').forEach((tombol) => {
     });
     tampil();
 });
+
+// Kolom kategori baru hanya tampil saat "Lainnya" dipilih
+const pilihKategori = document.getElementById('kategori_id');
+const kotakKategori = document.getElementById('kotak-kategori-baru');
+if (pilihKategori && kotakKategori) {
+    const kolom = document.getElementById('kategori_baru');
+    const atur = () => {
+        const lainnya = pilihKategori.value === 'lainnya';
+        kotakKategori.hidden = !lainnya;
+        kolom.required = lainnya;
+    };
+    pilihKategori.addEventListener('change', () => {
+        atur();
+        if (!kotakKategori.hidden) kolom.focus();
+    });
+    atur();
+}

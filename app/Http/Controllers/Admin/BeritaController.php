@@ -8,6 +8,7 @@ use App\Models\Kategori;
 use App\Models\Kecamatan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class BeritaController extends Controller
 {
@@ -89,16 +90,25 @@ class BeritaController extends Controller
 
     private function data(Request $request): array
     {
+        $kategoriBaru = $request->input('kategori_id') === 'lainnya';
         $data = $request->validate([
             'judul' => 'required|string|max:150',
             'isi' => 'required|string|max:10000',
-            'kategori_id' => 'required|exists:kategori,id',
+            'kategori_id' => ['required', $kategoriBaru ? 'in:lainnya' : 'exists:kategori,id'],
+            'kategori_baru' => [$kategoriBaru ? 'required' : 'nullable', 'string', 'max:60', 'regex:/[a-z0-9]/i'],
             'kecamatan_id' => 'required|exists:kecamatan,id',
             'tanggal' => 'required|date',
             'sumber' => 'nullable|string|max:200',
             'status' => 'nullable|in:draf,terbit',
             'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
+
+        // Kategori yang diketik sendiri. Kalau namanya sudah ada, yang lama dipakai lagi.
+        if ($kategoriBaru) {
+            $nama = trim($data['kategori_baru']);
+            $data['kategori_id'] = Kategori::firstOrCreate(['slug' => Str::slug($nama)], ['nama' => $nama])->id;
+        }
+        unset($data['kategori_baru']);
 
         // Hanya admin yang boleh menerbitkan. Berita penulis selalu menjadi draf.
         $data['status'] = $request->user()->isAdmin() ? ($data['status'] ?? 'draf') : 'draf';

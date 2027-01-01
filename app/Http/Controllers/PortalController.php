@@ -21,7 +21,8 @@ class PortalController extends Controller
         return view('portal.beranda', [
             'daftar' => Berita::terbit()->saring($saring)->with('kategori', 'kecamatan')
                 ->latest('tanggal')->latest('id')->paginate(9)->withQueryString(),
-            'kategori' => Kategori::orderBy('nama')->get(),
+            // Hanya kategori yang sudah punya berita terbit
+            'kategori' => Kategori::whereHas('berita', fn ($q) => $q->where('status', 'terbit'))->orderBy('nama')->get(),
             'kecamatan' => Kecamatan::orderBy('nama')->get(),
             'galeri' => Galeri::latest('id')->take(4)->get(),
             'saring' => $saring,

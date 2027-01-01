@@ -136,6 +136,17 @@ class PortalTest extends TestCase
         $this->assertDatabaseHas('kategori', ['slug' => 'olahraga']);
     }
 
+    public function test_kategori_diketik_sendiri(): void
+    {
+        $this->actingAs($this->admin());
+        $this->post('/admin/berita', $this->isian(['kategori_id' => 'lainnya', 'kategori_baru' => '']))->assertSessionHasErrors('kategori_baru');
+        $this->post('/admin/berita', $this->isian(['kategori_id' => 'lainnya', 'kategori_baru' => 'Olahraga Desa']))->assertSessionHasNoErrors();
+        $this->post('/admin/berita', $this->isian(['kategori_id' => 'lainnya', 'kategori_baru' => ' olahraga desa ']))->assertSessionHasNoErrors();
+        $this->assertSame(1, Kategori::where('slug', 'olahraga-desa')->count());
+        $this->assertSame(2, Kategori::firstWhere('slug', 'olahraga-desa')->berita()->count());
+        $this->get('/?kategori=olahraga-desa')->assertSee('Panen Raya');
+    }
+
     public function test_admin_mengubah_peran_dan_tidak_bisa_hapus_diri(): void
     {
         $penulis = $this->penulis();

@@ -28,7 +28,12 @@
                 @foreach ($kategori as $k)
                     <option value="{{ $k->id }}" @selected(old('kategori_id', $berita->kategori_id) == $k->id)>{{ $k->nama }}</option>
                 @endforeach
+                <option value="lainnya" @selected(old('kategori_id') === 'lainnya')>Lainnya (ketik sendiri)</option>
             </select>
+            <div class="mt-2" id="kotak-kategori-baru">
+                <label class="form-label" for="kategori_baru">Nama kategori baru</label>
+                <input @class(['form-control', 'is-invalid' => $errors->has('kategori_baru')]) id="kategori_baru" name="kategori_baru" value="{{ old('kategori_baru') }}" maxlength="60" placeholder="Contoh: Olahraga">
+            </div>
         </div>
         <div class="col-md-6 mb-3">
             <label class="form-label" for="tanggal">Tanggal</label>
